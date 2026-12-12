@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Feliz Cumpleaños, Ana! 🎂✨</title>
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pacifico, Playfair Display y Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        matteBlack: '#111116',
+                        cardBlack: '#181820',
+                        babyPink: '#fbcfe8',
+                        babyPinkDeep: '#f9a8d4',
+                        pearl: '#f8f6f0',
+                        pearlLight: '#fdfbf7',
+                        lilac: '#d8b4fe',
+                        lilacDeep: '#c084fc',
+                        frozenBlue: '#bae6fd',
+                        frozenDeep: '#7dd3fc',
+                    },
+                    fontFamily: {
+                        script: ['Pacifico', 'cursive'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y scrollbar personalizada */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #111116;
+            color: #fdfbf7;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fondo sutil con estrellas y copos nacarados en la paleta de Ana */
+        .bg-stars {
+            background-image: 
+                radial-gradient(1.5px 1.5px at 25px 35px, #f8f6f0, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 85px 125px, #fbcfe8, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 155px 65px, #bae6fd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 225px 185px, #d8b4fe, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 310px 95px, #7dd3fc, rgba(0,0,0,0));
+            background-size: 350px 250px;
+            animation: twinkleBg 7s infinite alternate;
+        }
+
+        @keyframes twinkleBg {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        /* Animación de flotación suave */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        /* Animación de brillo nacarado para insignia */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .badge-shimmer {
+            background: linear-gradient(90deg, #fbcfe8 0%, #f8f6f0 25%, #bae6fd 50%, #d8b4fe 75%, #fbcfe8 100%);
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* Brillo nacarado perla */
+        .pearl-sheen {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f0 48%, #e0f2fe 75%, #fae8ff 100%);
+            box-shadow: 0 12px 32px rgba(186, 230, 253, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Estilos del Sobre Interactivo (Color Perla Nacarado + Detalles Frozen y Rosado Bebé) */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(145deg, #fdfbf7 0%, #f8f6f0 100%);
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(186, 230, 253, 0.28), 0 0 25px rgba(216, 180, 254, 0.2);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .envelope:hover {
+            transform: scale(1.04) translateY(-4px);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 112px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f8f6f0 60%, #fce7f3 100%);
+            clip-path: polygon(0 0, 50% 95%, 100% 0);
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            border-top: 2px solid #7dd3fc;
+        }
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(248,246,240,0.92) 0%, #e0f2fe 100%);
+            clip-path: polygon(0 100%, 0 35%, 50% 75%, 100% 35%, 100% 100%);
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 2;
+        }
+        .envelope-letter {
+            position: absolute;
+            bottom: 12px;
+            left: 15px;
+            width: 266px;
+            height: 165px;
+            background: linear-gradient(135deg, #fbcfe8 0%, #fdfbf7 100%);
+            color: #111116;
+            border: 1.5px solid #d8b4fe;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+            box-shadow: 0 4px 15px rgba(17, 17, 22, 0.25);
+        }
+        .envelope.open .envelope-letter {
+            transform: translateY(-88px);
+            z-index: 4;
+        }
+        .heart-seal {
+            position: absolute;
+            top: 82px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #d8b4fe 0%, #c084fc 100%);
+            border: 2px solid #fdfbf7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+            box-shadow: 0 4px 18px rgba(192, 132, 252, 0.65);
+            transition: all 0.4s ease;
+            animation: pulseHeart 1.8s infinite;
+        }
+        .envelope.open .heart-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+        @keyframes pulseHeart {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.12); }
+        }
+
+        /* Polaroid 3D Tilt (Color Perla + Cintas Lila y Azul Frozen) */
+        .polaroid-container {
+            perspective: 1000px;
+        }
+        .polaroid-card {
+            background: linear-gradient(145deg, #fdfbf7 0%, #f8f6f0 100%);
+            padding: 14px 14px 44px 14px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(186, 230, 253, 0.6);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), 0 0 28px rgba(186, 230, 253, 0.22);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .washi-tape {
+            position: absolute;
+            height: 26px;
+            width: 96px;
+            opacity: 0.92;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+            z-index: 10;
+            backdrop-filter: blur(2px);
+        }
+        .washi-top-left {
+            top: -12px;
+            left: -18px;
+            background: repeating-linear-gradient(45deg, #d8b4fe, #d8b4fe 8px, #c084fc 8px, #c084fc 16px);
+            transform: rotate(-32deg);
+        }
+        .washi-bottom-right {
+            bottom: -10px;
+            right: -18px;
+            background: radial-gradient(#fdfbf7 22%, transparent 22%), #bae6fd;
+            background-size: 10px 10px;
+            transform: rotate(-35deg);
+        }
+
+        /* Ecualizador animado del reproductor */
+        .eq-bar {
+            width: 4px;
+            border-radius: 99px;
+            background-color: #7dd3fc;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s infinite alternate; background-color: #7dd3fc; }
+        .playing .eq-bar:nth-child(2) { animation: eqBounce 0.4s infinite alternate 0.2s; background-color: #f9a8d4; }
+        .playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s infinite alternate 0.1s; background-color: #c084fc; }
+        .playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s infinite alternate 0.3s; background-color: #bae6fd; }
+        @keyframes eqBounce {
+            0% { height: 6px; }
+            100% { height: 22px; }
+        }
+
+        /* Vela y llama del pastel */
+        .candle-flame {
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at bottom, #fdfbf7 15%, #bae6fd 55%, #d8b4fe 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 18px #bae6fd, 0 0 32px #fbcfe8;
+            transform-origin: bottom center;
+            animation: flicker 0.18s infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .candle-flame.out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.06) rotate(2deg); }
+        }
+
+        /* Humo sutil al apagar la vela */
+        .smoke-puff {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(248, 246, 240, 0.65);
+            border-radius: 50%;
+            filter: blur(3px);
+            pointer-events: none;
+            animation: riseSmoke 1.8s ease-out forwards;
+        }
+        @keyframes riseSmoke {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.85; }
+            100% { transform: translateY(-55px) translateX(12px) scale(2.8); opacity: 0; }
+        }
+
+        /* Banderines superiores */
+        .bunting-flag {
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+    </style>
+</head>
+<body class="bg-stars min-h-screen relative selection:bg-babyPink selection:text-matteBlack">
+
+    <!-- Canvas de Partículas Ambientales Mágicas (Copos de brillo en Azul Frozen, Lila, Rosado Bebé y Perla) -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Canvas Global para Confeti, Destellos y Fuegos Artificiales -->
+    <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- =====================================================================
+         1. PANTALLA DE ENTRADA (SOBRE INTERACTIVO NACARADO)
+         ===================================================================== -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-40 bg-matteBlack/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 transition-all duration-700">
+        <!-- Decoración superior -->
+        <div class="text-center mb-8 animate-float">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-cardBlack border border-frozenBlue/50 text-frozenBlue text-xs font-semibold tracking-widest uppercase mb-3 shadow-sm shadow-frozenBlue/20">
+                ❄️ 12 de Diciembre ✨
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl text-pearlLight font-bold tracking-wide">
+                Tienes una sorpresa especial
+            </h1>
+            <p class="text-lilac text-sm mt-2 font-medium">Para alguien inolvidable desde el 2023</p>
+        </div>
+
+        <!-- Sobre Interactivo -->
+        <div class="envelope-wrapper my-4" id="envelopeTrigger" role="button" tabindex="0" aria-label="Abrir tarjeta de cumpleaños para Ana">
+            <div class="envelope" id="envelopeBox">
+                <div class="envelope-flap"></div>
+                <div class="envelope-letter">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-700">¡Sorpresa!</span>
+                    <p class="font-script text-2xl text-matteBlack mt-1">Para Ana 💖</p>
+                    <p class="text-xs text-gray-700 mt-1 font-semibold">Abriendo tu regalo...</p>
+                </div>
+                <div class="envelope-pocket"></div>
+                <!-- Sello de corazón lila brillante -->
+                <div class="heart-seal">
+                    <svg class="w-6 h-6 text-pearlLight drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <button id="openEnvelopeBtn" class="mt-8 px-7 py-3.5 rounded-full bg-gradient-to-r from-babyPink via-pearl to-frozenBlue text-matteBlack font-bold text-sm shadow-lg shadow-frozenBlue/25 hover:scale-105 transition-all active:scale-95 flex items-center gap-2">
+            <span>Toca el sello lila para abrir</span>
+            <span>💌</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         BOTÓN FLOTANTE DE AUDIO (CAJA MUSICAL)
+         ===================================================================== -->
+    <button id="floatingAudioBtn" class="hidden fixed top-4 right-4 z-30 bg-cardBlack/90 backdrop-blur-md border border-frozenBlue/50 text-frozenBlue px-3.5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs font-bold hover:scale-105 transition-transform" aria-label="Controlar música">
+        <span id="audioIcon">🎵</span>
+        <span id="audioStatusText">Música: ON</span>
+    </button>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL DE LA TARJETA
+         ===================================================================== -->
+    <main id="mainContent" class="hidden opacity-0 transition-opacity duration-1000 relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pb-20 pt-2">
+        
+        <!-- Banderines Decorativos Superiores en su Paleta -->
+        <div class="flex justify-between items-start w-full overflow-hidden mb-4 opacity-95" aria-hidden="true">
+            <div class="bunting-flag w-8 h-9 bg-babyPink transform -rotate-6"></div>
+            <div class="bunting-flag w-8 h-10 bg-lilac transform -rotate-3 mt-1"></div>
+            <div class="bunting-flag w-8 h-10 bg-pearl mt-1.5"></div>
+            <div class="bunting-flag w-8 h-10 bg-frozenBlue mt-1.5"></div>
+            <div class="bunting-flag w-8 h-10 bg-babyPinkDeep transform rotate-3 mt-1"></div>
+            <div class="bunting-flag w-8 h-9 bg-lilacDeep transform rotate-6"></div>
+            <div class="bunting-flag w-8 h-10 bg-pearl transform -rotate-3 mt-1 hidden sm:block"></div>
+            <div class="bunting-flag w-8 h-10 bg-frozenDeep transform rotate-3 mt-1 hidden sm:block"></div>
+        </div>
+
+        <!-- Encabezado Principal -->
+        <header class="text-center my-6 relative">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cardBlack border border-frozenBlue/40 text-frozenBlue text-xs font-bold tracking-wider mb-3 shadow-sm shadow-frozenBlue/15">
+                <span>❄️</span>
+                <span>EDICIÓN ESPECIAL DE CUMPLEAÑOS</span>
+                <span>✨</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-pearlLight drop-shadow-sm leading-tight">
+                ¡FELIZ CUMPLEAÑOS,
+                <span class="block font-script text-5xl sm:text-6xl text-babyPink mt-1 font-normal drop-shadow-[0_2px_12px_rgba(251,207,232,0.35)]">Ana!</span>
+            </h1>
+
+            <div class="mt-3 flex items-center justify-center gap-3 text-frozenBlue font-semibold text-base sm:text-lg">
+                <span class="text-lilac">♥</span>
+                <span>12 de Diciembre</span>
+                <span class="text-lilac">♥</span>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             2. MARCO POLAROID 3D INTERACTIVO + SUBIDA DE FOTO REAL
+             ================================================================= -->
+        <section class="my-10 flex flex-col items-center">
+            <div class="polaroid-container w-full max-w-[310px] sm:max-w-[340px]" id="polaroidWrapper">
+                <div class="polaroid-card" id="polaroidCard">
+                    <!-- Cintas Washi en Lila y Azul Frozen -->
+                    <div class="washi-tape washi-top-left rounded-sm"></div>
+                    <div class="washi-tape washi-bottom-right rounded-sm"></div>
+
+                    <!-- Contenedor de Imagen / Ilustración -->
+                    <div class="relative w-full aspect-square bg-frozenBlue/30 rounded-sm overflow-hidden border border-frozenBlue/50 group">
+                        
+                        <!-- Foto cargada por el usuario (oculta hasta subirla) -->
+                        <img id="photoPreview" src="./ana 2.jpeg" alt="Ana" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+                        <!-- Ilustración SVG Artística con cielo Azul Frozen y nubes Perladas -->
+                        <svg id="defaultIllustration" viewBox="0 0 400 400" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="50%" stop-color="#7dd3fc"/>
+                                    <stop offset="85%" stop-color="#bae6fd"/>
+                                    <stop offset="100%" stop-color="#fdfbf7"/>
+                                </linearGradient>
+                                <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#94a3b8"/>
+                                    <stop offset="60%" stop-color="#64748b"/>
+                                    <stop offset="100%" stop-color="#475569"/>
+                                </linearGradient>
+                                <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#a3e635"/>
+                                    <stop offset="100%" stop-color="#4d7c0f"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Cielo Azul Frozen luminoso -->
+                            <rect width="400" height="400" fill="url(#skyGrad)"/>
+
+                            <!-- Nubes esponjosas color Perla -->
+                            <g fill="#fdfbf7" opacity="0.95">
+                                <circle cx="75" cy="75" r="32"/>
+                                <circle cx="105" cy="70" r="38"/>
+                                <circle cx="140" cy="80" r="28"/>
+                                <circle cx="310" cy="65" r="35"/>
+                                <circle cx="345" cy="75" r="30"/>
+                                <circle cx="280" cy="80" r="25"/>
+                                <ellipse cx="210" cy="120" rx="58" ry="22" opacity="0.85"/>
+                            </g>
+
+                            <!-- Destello perlado y lila suave en el cielo -->
+                            <circle cx="220" cy="50" r="48" fill="#fdfbf7" opacity="0.45"/>
+
+                            <!-- Montaña al fondo derecho -->
+                            <path d="M210 270 L325 145 L400 185 L400 290 Z" fill="url(#mountainGrad)"/>
+                            <path d="M325 145 L355 210 L290 220 Z" fill="#e0f2fe" opacity="0.55"/>
+
+                            <!-- Árboles a la izquierda -->
+                            <g fill="#365314" opacity="0.8">
+                                <ellipse cx="35" cy="195" rx="18" ry="45"/>
+                                <ellipse cx="62" cy="215" rx="15" ry="38"/>
+                                <rect x="33" y="230" width="4" height="45"/>
+                                <rect x="60" y="245" width="3" height="35"/>
+                            </g>
+
+                            <!-- Pradera verde y dorada -->
+                            <path d="M0 265 Q180 245 400 260 L400 400 L0 400 Z" fill="url(#grassGrad)"/>
+
+                            <!-- Personaje ilustrado de Ana -->
+                            <g transform="translate(15, 10)">
+                                <!-- Cabello posterior oscuro -->
+                                <path d="M138 145 C125 170, 120 205, 130 220 C145 225, 225 225, 238 215 C245 195, 238 160, 220 140 Z" fill="#1e293b"/>
+                                
+                                <!-- Cuello -->
+                                <rect x="172" y="175" width="24" height="32" rx="10" fill="#f1c29b"/>
+
+                                <!-- Camiseta gris oscura -->
+                                <path d="M115 215 C120 198, 150 192, 184 192 C218 192, 245 200, 250 220 L258 295 L108 295 Z" fill="#4b5563"/>
+                                <path d="M162 193 Q184 212 206 193" fill="none" stroke="#374151" stroke-width="4"/>
+                                <!-- Estampado en Rosado Bebé y Lila -->
+                                <rect x="148" y="220" width="72" height="14" rx="4" fill="#fbcfe8" opacity="0.9"/>
+                                <rect x="155" y="238" width="58" height="12" rx="4" fill="#d8b4fe" opacity="0.9"/>
+
+                                <!-- Cabeza y rostro -->
+                                <ellipse cx="185" cy="148" rx="34" ry="40" fill="#f6cca8"/>
+                                <ellipse cx="168" cy="158" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.6"/>
+                                <ellipse cx="202" cy="158" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.6"/>
+                                
+                                <!-- Cejas y ojos expresivos -->
+                                <path d="M165 137 Q173 133 180 137" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M192 137 Q200 133 207 137" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="173" cy="145" r="3.5" fill="#1e293b"/>
+                                <circle cx="199" cy="145" r="3.5" fill="#1e293b"/>
+                                <circle cx="174" cy="144" r="1.2" fill="#fdfbf7"/>
+                                <circle cx="200" cy="144" r="1.2" fill="#fdfbf7"/>
+
+                                <!-- Sonrisa dulce -->
+                                <path d="M179 165 Q186 171 194 165" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Flequillo y mechones frontales -->
+                                <path d="M150 145 C150 112, 175 102, 192 104 C215 106, 224 126, 220 155 C215 135, 204 122, 188 118 C172 122, 158 135, 150 145 Z" fill="#0f172a"/>
+                                <path d="M148 145 Q138 180 144 212" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+                                <path d="M220 148 Q228 182 222 212" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+
+                                <!-- Jeans Azul Frozen en primer plano -->
+                                <path d="M60 390 C85 305, 165 260, 225 275 C255 282, 260 330, 240 390 Z" fill="#bae6fd"/>
+                                <path d="M120 390 C145 335, 190 295, 232 285" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+
+                                <!-- Brazo apoyado -->
+                                <path d="M235 220 C242 248, 205 268, 165 282" fill="none" stroke="#f1c29b" stroke-width="18" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Briznas de hierba en primer plano -->
+                            <g stroke="#bef264" stroke-width="3" fill="none" stroke-linecap="round">
+                                <path d="M90 400 Q105 330 75 285"/>
+                                <path d="M160 400 Q168 350 155 315"/>
+                                <path d="M310 400 Q295 340 325 290"/>
+                                <path d="M345 400 Q355 345 375 310"/>
+                            </g>
+                        </svg>
+
+                    </div>
+
+                    <!-- Pie de foto Polaroid -->
+                    <p class="text-matteBlack font-script text-xl text-center mt-3.5 tracking-wide">
+                        Nuestra cumpleañera favorita ✨
+                    </p>
+                </div>
+            </div>
+            <p class="text-xs text-frozenBlue/80 mt-3 text-center">
+                ❄️ Mueve la tarjeta para ver cómo se inclina
+            </p>
+        </section>
+
+        <!-- =================================================================
+             3. INSIGNIA DE AMISTAD + TARJETAS INTERACTIVAS DE RECUERDOS
+             ================================================================= -->
+        <section class="my-10 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+            
+            <!-- Medalla Nacarada con Cintas Azul Frozen y Rosado Bebé -->
+            <div class="bg-cardBlack border border-frozenBlue/30 rounded-3xl p-6 text-center relative overflow-hidden shadow-xl">
+                <div class="relative w-24 h-24 mx-auto mb-3 flex items-center justify-center">
+                    <!-- Cintas inferiores de la medalla -->
+                    <div class="absolute -bottom-2 left-4 w-5 h-10 bg-frozenBlue rounded-b-md transform rotate-12 shadow"></div>
+                    <div class="absolute -bottom-2 right-4 w-5 h-10 bg-babyPink rounded-b-md transform -rotate-12 shadow"></div>
+                    
+                    <!-- Círculo nacarado -->
+                    <div class="relative z-10 w-20 h-20 rounded-full badge-shimmer p-1 shadow-lg">
+                        <div class="w-full h-full pearl-sheen rounded-full flex items-center justify-center border border-pearlLight">
+                            <span class="text-2xl">❄️💖</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-babyPink via-pearl to-frozenBlue text-matteBlack font-bold text-sm shadow-sm">
+                    Amigos desde 2023
+                </div>
+                <p class="text-lilac font-semibold text-sm mt-3 flex items-center justify-center gap-1.5">
+                    <span>★</span>
+                    <span>2023 → 2026 y siempre</span>
+                    <span>★</span>
+                </p>
+                <p class="text-xs text-gray-400 mt-1">Una amistad que brilla cada año más</p>
+            </div>
+
+            <!-- 4 Tarjetas Interactivas en Rosado Bebé, Perla, Lila y Azul Frozen -->
+            <div class="bg-cardBlack border border-lilac/30 rounded-3xl p-5 shadow-xl">
+                <h2 class="text-xs uppercase tracking-widest text-pearlLight font-bold mb-3 text-center">
+                    ✨ Toca cada recuerdo ✨
+                </h2>
+                <div class="grid grid-cols-1 gap-2.5" id="memoryTagsContainer">
+                    <!-- Tarjeta 1: Rosado Bebé -->
+                    <button type="button" class="memory-tag w-full text-left px-4 py-3 rounded-2xl bg-matteBlack/85 hover:bg-babyPink/15 border border-babyPink/45 flex items-center justify-between transition-all active:scale-95 group" data-msg="¡Por todas esas veces que no podíamos parar de reír! 😂💖">
+                        <span class="flex items-center gap-3 font-semibold text-sm text-pearlLight">
+                            <span class="w-6 h-6 rounded-lg bg-babyPink text-matteBlack flex items-center justify-center text-xs font-bold">✓</span>
+                            Risas interminables
+                        </span>
+                        <span class="text-babyPink group-hover:scale-125 transition-transform">🌸</span>
+                    </button>
+
+                    <!-- Tarjeta 2: Color Perla -->
+                    <button type="button" class="memory-tag w-full text-left px-4 py-3 rounded-2xl bg-matteBlack/85 hover:bg-pearl/15 border border-pearl/50 flex items-center justify-between transition-all active:scale-95 group" data-msg="Confianza absoluta y charlas eternas desde el 2023 🤫🤍">
+                        <span class="flex items-center gap-3 font-semibold text-sm text-pearlLight">
+                            <span class="w-6 h-6 rounded-lg pearl-sheen text-matteBlack flex items-center justify-center text-xs font-bold">✓</span>
+                            Secretos compartidos
+                        </span>
+                        <span class="text-pearl group-hover:scale-125 transition-transform">🤍</span>
+                    </button>
+
+                    <!-- Tarjeta 3: Lila -->
+                    <button type="button" class="memory-tag w-full text-left px-4 py-3 rounded-2xl bg-matteBlack/85 hover:bg-lilac/15 border border-lilac/45 flex items-center justify-between transition-all active:scale-95 group" data-msg="Cada salida y cada momento contigo se vuelve inolvidable 💜✨">
+                        <span class="flex items-center gap-3 font-semibold text-sm text-pearlLight">
+                            <span class="w-6 h-6 rounded-lg bg-lilac text-matteBlack flex items-center justify-center text-xs font-bold">✓</span>
+                            Aventuras juntas
+                        </span>
+                        <span class="text-lilac group-hover:scale-125 transition-transform">🔮</span>
+                    </button>
+
+                    <!-- Tarjeta 4: Azul Frozen -->
+                    <button type="button" class="memory-tag w-full text-left px-4 py-3 rounded-2xl bg-matteBlack/85 hover:bg-frozenBlue/15 border border-frozenBlue/45 flex items-center justify-between transition-all active:scale-95 group" data-msg="¡Que sigamos celebrando muchísimos cumpleaños más! ❄️🎂">
+                        <span class="flex items-center gap-3 font-semibold text-sm text-pearlLight">
+                            <span class="w-6 h-6 rounded-lg bg-frozenBlue text-matteBlack flex items-center justify-center text-xs font-bold">✓</span>
+                            Por muchos años más
+                        </span>
+                        <span class="text-frozenBlue group-hover:scale-125 transition-transform">❄️</span>
+                    </button>
+                </div>
+                <!-- Toast dinámico para mostrar el mensaje del recuerdo tocado -->
+                <p id="memoryFeedback" class="text-center text-xs text-frozenBlue font-medium mt-3 min-h-[18px] transition-opacity">
+                    Toca una tarjeta para liberar destellos mágicos
+                </p>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. MINI REPRODUCTOR MUSICAL RETRO (VENTANA PERLA + BARRA LILA/FROZEN)
+             ================================================================= -->
+        <section class="my-10">
+            <div class="pearl-sheen border-2 border-lilac/60 rounded-3xl overflow-hidden shadow-2xl text-matteBlack">
+                <!-- Barra de título estilo ventana retro degradada de Lila a Azul Frozen -->
+                <div class="bg-gradient-to-r from-lilac via-lilacDeep to-frozenBlue px-4 py-2.5 flex items-center justify-between border-b border-matteBlack/10">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-matteBlack/75"></span>
+                        <span class="w-3 h-3 rounded-full bg-matteBlack/50"></span>
+                        <span class="w-3 h-3 rounded-full bg-matteBlack/30"></span>
+                    </div>
+                    <span class="text-matteBlack font-bold text-xs tracking-wider uppercase">
+                        MusicBox_Ana.exe
+                    </span>
+                    <span class="text-matteBlack font-bold text-xs">✕</span>
+                </div>
+
+                <!-- Cuerpo del reproductor -->
+                <div class="p-5 sm:p-6">
+                    <div class="flex items-center gap-4">
+                        <!-- Carátula con Ecualizador -->
+                        <div id="playerCover" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-matteBlack border border-frozenBlue/60 flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-md">
+                            <span class="text-2xl mb-1">🎶</span>
+                            <div class="flex items-end gap-1 h-6">
+                                <div class="eq-bar h-2"></div>
+                                <div class="eq-bar h-4"></div>
+                                <div class="eq-bar h-3"></div>
+                                <div class="eq-bar h-5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Información de la pista -->
+                        <div class="flex-1 min-w-0">
+                            <span class="text-xs text-purple-700 font-bold uppercase tracking-wider">
+                                Canción de nuestra amistad
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-matteBlack truncate mt-0.5">
+                                Recuerdos Infinitos ♫
+                            </h3>
+                            <p class="text-xs text-gray-600 font-medium">Edición Caja Musical • Para Ana</p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progreso -->
+                    <div class="mt-5">
+                        <div class="w-full h-2.5 bg-matteBlack/15 rounded-full overflow-hidden border border-matteBlack/10">
+                            <div id="musicProgressBar" class="h-full bg-gradient-to-r from-babyPinkDeep via-lilacDeep to-frozenDeep w-1/3 transition-all duration-300 rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-gray-700 font-bold mt-1.5">
+                            <span id="currentTimeLabel">01:23</span>
+                            <span>03:45</span>
+                        </div>
+                    </div>
+
+                    <!-- Controles -->
+                    <div class="mt-3 flex items-center justify-center gap-6">
+                        <button type="button" id="restartSongBtn" class="p-2.5 rounded-full text-matteBlack/75 hover:text-purple-700 hover:bg-matteBlack/10 transition-colors" title="Reiniciar melodía">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                        </button>
+
+                        <button type="button" id="playPausePlayerBtn" class="w-12 h-12 rounded-full bg-gradient-to-tr from-lilacDeep to-frozenBlue text-matteBlack border border-pearlLight flex items-center justify-center shadow-lg shadow-lilacDeep/30 hover:scale-105 active:scale-95 transition-transform" aria-label="Reproducir o pausar música">
+                            <svg id="playIconSvg" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="pauseIconSvg" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+
+                        <button type="button" id="sparkleBeatBtn" class="p-2.5 rounded-full text-matteBlack/75 hover:text-sky-700 hover:bg-matteBlack/10 transition-colors" title="Lanzar destellos musicales">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. TARJETA "RASPA Y GANA" REAL (CANVAS NACARADO FROZEN/LILA/PINK)
+             ================================================================= -->
+        <section class="my-10">
+            <div class="bg-cardBlack border border-frozenBlue/40 rounded-3xl p-5 sm:p-7 shadow-2xl text-center relative">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-frozenBlue flex items-center gap-1.5">
+                        <span>❄️</span> Dedicatoria Secreta
+                    </span>
+                    <button type="button" id="revealScratchBtn" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-lilac/20 text-lilac border border-lilac/50 hover:bg-lilac hover:text-matteBlack transition-colors">
+                        Revelar todo ✨
+                    </button>
+                </div>
+
+                <!-- Contenedor del Raspa y Gana -->
+                <div class="relative w-full h-48 sm:h-44 rounded-2xl overflow-hidden border-2 border-dashed border-babyPink/60 bg-matteBlack flex items-center justify-center p-5 select-none" id="scratchContainer">
+                    <!-- Mensaje oculto debajo -->
+                    <div class="text-center z-0 px-2">
+                        <p class="font-serif italic text-base sm:text-lg text-pearlLight leading-relaxed">
+                            “Para una amiga muy especial. Gracias por estar en mi vida desde el 2023. ¡Que hoy y siempre seas inmensamente feliz! ✨”
+                        </p>
+                        <p class="text-xs font-bold text-babyPink mt-2 uppercase tracking-widest">
+                            Te quiero muchísimo, Ana 💖❄️
+                        </p>
+                    </div>
+
+                    <!-- Canvas interactivo raspable -->
+                    <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full z-10 cursor-crosshair touch-none"></canvas>
+                </div>
+                <p id="scratchHint" class="text-xs text-gray-400 mt-2.5">
+                    👆 Desliza tu dedo o mouse sobre la capa nacarada para descubrir tu mensaje
+                </p>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. PASTEL DE CUMPLEAÑOS INTERACTIVO CON VELITA ENCENDIDA
+             ================================================================= -->
+        <section class="my-12 text-center">
+            <div class="bg-gradient-to-b from-cardBlack to-matteBlack border border-lilac/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <h2 class="font-serif text-2xl sm:text-3xl text-pearlLight font-bold">
+                    ¡Es hora de pedir un deseo! 🌟
+                </h2>
+                <p class="text-sm text-frozenBlue mt-1 mb-6">
+                    Cierra los ojos, pide tu deseo más bonito y sopla la velita
+                </p>
+
+                <!-- Ilustración interactiva del Pastel en Rosado Bebé, Perla, Lila y Glaseado Azul Frozen -->
+                <div class="relative w-56 h-52 mx-auto flex flex-col items-center justify-end cursor-pointer select-none group" id="cakeTrigger">
+                    
+                    <!-- Contenedor de Humo -->
+                    <div id="smokeContainer" class="absolute top-4 left-1/2 -translate-x-1/2 w-10 h-10 pointer-events-none"></div>
+
+                    <!-- Llama de la vela -->
+                    <div id="candleFlame" class="candle-flame mb-1 z-20"></div>
+
+                    <!-- Vela pastel en lila y perla -->
+                    <div class="w-4 h-12 rounded-t-sm bg-gradient-to-b from-lilac via-pearlLight to-babyPink border border-pearlLight relative z-10 shadow-sm">
+                        <div class="w-full h-2 bg-frozenBlue/80 mt-2"></div>
+                        <div class="w-full h-2 bg-frozenBlue/80 mt-3"></div>
+                    </div>
+
+                    <!-- Piso superior del pastel (Rosado Bebé con glaseado Azul Frozen) -->
+                    <div class="w-36 h-12 bg-babyPink rounded-t-2xl relative shadow-md flex items-start justify-around overflow-hidden">
+                        <!-- Glaseado Azul Frozen -->
+                        <div class="w-full h-4 bg-gradient-to-r from-frozenBlue via-pearlLight to-frozenBlue rounded-b-xl"></div>
+                    </div>
+
+                    <!-- Piso inferior del pastel (Lila con banda Perla y perlas decorativas) -->
+                    <div class="w-48 h-16 bg-lilac rounded-t-xl rounded-b-lg relative shadow-lg flex flex-col justify-between overflow-hidden border-t-2 border-pearlLight/70">
+                        <!-- Decoración de crema color Perla -->
+                        <div class="w-full h-3.5 pearl-sheen"></div>
+                        <div class="flex justify-around px-3 pb-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pearlLight shadow-sm"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-frozenBlue shadow-sm"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-babyPink shadow-sm"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-frozenBlue shadow-sm"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-pearlLight shadow-sm"></span>
+                        </div>
+                    </div>
+
+                    <!-- Plato base Nacarado -->
+                    <div class="w-56 h-3 pearl-sheen rounded-full shadow-md mt-0.5"></div>
+                </div>
+
+                <!-- Botón de acción del pastel -->
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button" id="blowCandleBtn" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-babyPink via-lilac to-frozenBlue text-matteBlack font-bold text-sm shadow-lg shadow-lilac/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <span>🌬️</span>
+                        <span id="blowBtnText">Pedir un deseo y soplar</span>
+                    </button>
+
+                    <button type="button" id="relightCandleBtn" class="hidden px-5 py-3 rounded-full bg-cardBlack border border-frozenBlue/50 text-frozenBlue font-semibold text-xs hover:bg-frozenBlue/10 transition-colors">
+                        🔥 Encender vela otra vez
+                    </button>
+                </div>
+
+                <p id="wishBanner" class="hidden mt-5 font-script text-2xl sm:text-3xl text-babyPink animate-bounce">
+                    ¡Deseo enviado al universo! ¡Feliz cumple, Ana! ❄️🎂
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-gray-400 mt-10 pb-6">
+            <p>Hecho con todo el cariño para <span class="text-babyPink font-semibold">Ana</span> • 12 de Diciembre</p>
+            <p class="mt-1 text-frozenBlue/80">Amistad nivel: 2023 → Infinito ❄️✨</p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA (WEB AUDIO API, PARTÍCULAS MÁGICAS, SCRATCH CARD, 3D)
+         ===================================================================== -->
+    <script>
+        /**
+         * 1. MOTOR DE SONIDO (WEB AUDIO API - CAJA MUSICAL FELIZ CUMPLEAÑOS)
+         */
+        class MusicBoxEngine {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.timerId = null;
+                this.noteIndex = 0;
+                this.progressInterval = null;
+                this.elapsedSeconds = 83; // Empieza visualmente en 01:23
+
+                // Melodía tradicional de "Feliz Cumpleaños" (Frecuencia en Hz, duración en ms)
+                this.melody = [
+                    { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 950 },
+                    { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 950 },
+                    { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 523.25, d: 550 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 550 }, { f: 293.66, d: 950 },
+                    { f: 466.16, d: 350 }, { f: 466.16, d: 200 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 1100 }
+                ];
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playBellTone(freq, durationMs) {
+                if (!this.ctx || !this.isPlaying) return;
+                const now = this.ctx.currentTime;
+                const dur = durationMs / 1000;
+
+                // Oscilador principal (tono dulce tipo celesta/caja musical)
+                const osc = this.ctx.createOscillator();
+                const overtone = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // Armónico suave en octava superior
+                overtone.type = 'triangle';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                const overtoneGain = this.ctx.createGain();
+                overtoneGain.gain.setValueAtTime(0.04, now);
+                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.8);
+
+                // Envolvente ADSR suave
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.3);
+
+                osc.connect(gain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + dur * 1.35);
+                overtone.stop(now + dur * 1.35);
+            }
+
+            start() {
+                this.initContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.updateUI(true);
+                this.scheduleNextNote();
+                this.startProgressSimulation();
+            }
+
+            stop() {
+                this.isPlaying = false;
+                clearTimeout(this.timerId);
+                clearInterval(this.progressInterval);
+                this.updateUI(false);
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+            }
+
+            restart() {
+                this.noteIndex = 0;
+                this.elapsedSeconds = 0;
+                if (!this.isPlaying) {
+                    this.start();
+                } else {
+                    clearTimeout(this.timerId);
+                    this.scheduleNextNote();
+                }
+            }
+
+            scheduleNextNote() {
+                if (!this.isPlaying) return;
+                const note = this.melody[this.noteIndex];
+                this.playBellTone(note.f, note.d);
+
+                this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+                const pause = this.noteIndex === 0 ? 1200 : note.d + 60;
+
+                this.timerId = setTimeout(() => {
+                    this.scheduleNextNote();
+                }, pause);
+            }
+
+            startProgressSimulation() {
+                clearInterval(this.progressInterval);
+                const totalSeconds = 225; // 03:45
+                const bar = document.getElementById('musicProgressBar');
+                const label = document.getElementById('currentTimeLabel');
+
+                this.progressInterval = setInterval(() => {
+                    if (!this.isPlaying) return;
+                    this.elapsedSeconds = (this.elapsedSeconds + 1) % totalSeconds;
+                    const pct = (this.elapsedSeconds / totalSeconds) * 100;
+                    if (bar) bar.style.width = `${pct}%`;
+
+                    const mins = String(Math.floor(this.elapsedSeconds / 60)).padStart(2, '0');
+                    const secs = String(this.elapsedSeconds % 60).padStart(2, '0');
+                    if (label) label.textContent = `${mins}:${secs}`;
+                }, 1000);
+            }
+
+            updateUI(playing) {
+                const floatingText = document.getElementById('audioStatusText');
+                const floatingIcon = document.getElementById('audioIcon');
+                const cover = document.getElementById('playerCover');
+                const playIcon = document.getElementById('playIconSvg');
+                const pauseIcon = document.getElementById('pauseIconSvg');
+
+                if (playing) {
+                    if (floatingText) floatingText.textContent = 'Música: ON';
+                    if (floatingIcon) floatingIcon.textContent = '🎵';
+                    if (cover) cover.classList.add('playing');
+                    if (playIcon) playIcon.classList.add('hidden');
+                    if (pauseIcon) pauseIcon.classList.remove('hidden');
+                } else {
+                    if (floatingText) floatingText.textContent = 'Música: OFF';
+                    if (floatingIcon) floatingIcon.textContent = '🔇';
+                    if (cover) cover.classList.remove('playing');
+                    if (playIcon) playIcon.classList.remove('hidden');
+                    if (pauseIcon) pauseIcon.classList.add('hidden');
+                }
+            }
+        }
+
+        const musicBox = new MusicBoxEngine();
+
+        /**
+         * 2. PARTÍCULAS AMBIENTALES MÁGICAS (COPOS Y DESTELLOS EN LA PALETA DE ANA)
+         */
+        const ambientCanvas = document.getElementById('ambientCanvas');
+        const aCtx = ambientCanvas.getContext('2d');
+        const anaPalette = ['#fbcfe8', '#f9a8d4', '#f8f6f0', '#fdfbf7', '#d8b4fe', '#c084fc', '#bae6fd', '#7dd3fc'];
+        let ambientFlakes = [];
+
+        function initAmbientFlakes() {
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+            ambientFlakes = [];
+            const flakeCount = Math.min(45, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+            for (let i = 0; i < flakeCount; i++) {
+                ambientFlakes.push({
+                    x: Math.random() * ambientCanvas.width,
+                    y: Math.random() * ambientCanvas.height,
+                    radius: 1.5 + Math.random() * 2.5,
+                    speedY: 0.25 + Math.random() * 0.55,
+                    driftX: (Math.random() - 0.5) * 0.4,
+                    phase: Math.random() * Math.PI * 2,
+                    color: anaPalette[Math.floor(Math.random() * anaPalette.length)],
+                    isSparkle: Math.random() > 0.55
+                });
+            }
+        }
+        window.addEventListener('resize', initAmbientFlakes);
+        initAmbientFlakes();
+
+        function animateAmbientFlakes() {
+            aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            for (let i = 0; i < ambientFlakes.length; i++) {
+                const f = ambientFlakes[i];
+                f.y += f.speedY;
+                f.phase += 0.02;
+                f.x += f.driftX + Math.sin(f.phase) * 0.25;
+
+                if (f.y > ambientCanvas.height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * ambientCanvas.width;
+                }
+                if (f.x > ambientCanvas.width + 10) f.x = -10;
+                if (f.x < -10) f.x = ambientCanvas.width + 10;
+
+                const twinkleAlpha = 0.35 + 0.55 * Math.abs(Math.sin(f.phase));
+                aCtx.save();
+                aCtx.globalAlpha = twinkleAlpha;
+                aCtx.fillStyle = f.color;
+                aCtx.shadowBlur = 8;
+                aCtx.shadowColor = f.color;
+
+                if (f.isSparkle) {
+                    // Destello en forma de estrella de 4 puntas
+                    const r = f.radius * 1.6;
+                    aCtx.beginPath();
+                    aCtx.moveTo(f.x, f.y - r);
+                    aCtx.quadraticCurveTo(f.x, f.y, f.x + r, f.y);
+                    aCtx.quadraticCurveTo(f.x, f.y, f.x, f.y + r);
+                    aCtx.quadraticCurveTo(f.x, f.y, f.x - r, f.y);
+                    aCtx.quadraticCurveTo(f.x, f.y, f.x, f.y - r);
+                    aCtx.fill();
+                } else {
+                    // Copo perlado suave
+                    aCtx.beginPath();
+                    aCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                    aCtx.fill();
+                }
+                aCtx.restore();
+            }
+            requestAnimationFrame(animateAmbientFlakes);
+        }
+        animateAmbientFlakes();
+
+        /**
+         * 3. SISTEMA DE PARTÍCULAS DE CELEBRACIÓN (CONFETI, DESTELLOS Y FUEGOS ARTIFICIALES)
+         */
+        const celebCanvas = document.getElementById('celebrationCanvas');
+        const cCtx = celebCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeCelebCanvas() {
+            celebCanvas.width = window.innerWidth;
+            celebCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCelebCanvas);
+        resizeCelebCanvas();
+
+        function spawnConfetti(count = 80, originX = window.innerWidth / 2, originY = window.innerHeight / 3) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 7;
+                particles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    size: 5 + Math.random() * 6,
+                    color: anaPalette[Math.floor(Math.random() * anaPalette.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.14,
+                    alpha: 1,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                });
+            }
+        }
+
+        function spawnSparkles(x, y, count = 18) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+                const speed = 1.5 + Math.random() * 3.5;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 3 + Math.random() * 3,
+                    color: anaPalette[Math.floor(Math.random() * anaPalette.length)],
+                    rotation: 0,
+                    rotSpeed: 0,
+                    gravity: 0.02,
+                    alpha: 1,
+                    shape: 'star'
+                });
+            }
+        }
+
+        function launchFireworksShow() {
+            const bursts = 6;
+            for (let b = 0; b < bursts; b++) {
+                setTimeout(() => {
+                    const rx = window.innerWidth * (0.2 + Math.random() * 0.6);
+                    const ry = window.innerHeight * (0.15 + Math.random() * 0.4);
+                    spawnConfetti(65, rx, ry);
+                    spawnSparkles(rx, ry, 25);
+                }, b * 380);
+            }
+        }
+
+        function animateParticles() {
+            cCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotSpeed;
+                p.alpha -= 0.011;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+
+                if (p.shape === 'rect') {
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                }
+                cCtx.restore();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /**
+         * 3. LÓGICA DEL SOBRE INTERACTIVO (PANTALLA DE ENTRADA)
+         */
+        const envelopeTrigger = document.getElementById('envelopeTrigger');
+        const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+        const envelopeBox = document.getElementById('envelopeBox');
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const floatingAudioBtn = document.getElementById('floatingAudioBtn');
+        let isOpened = false;
+
+        function handleOpenCard() {
+            if (isOpened) return;
+            isOpened = true;
+
+            envelopeBox.classList.add('open');
+            musicBox.start();
+            spawnConfetti(110, window.innerWidth / 2, window.innerHeight / 2);
+
+            setTimeout(() => {
+                welcomeOverlay.style.opacity = '0';
+                welcomeOverlay.style.pointerEvents = 'none';
+                mainContent.classList.remove('hidden');
+                floatingAudioBtn.classList.remove('hidden');
+
+                // Inicializar el canvas de raspa y gana cuando el contenido ya es visible
+                initScratchCard();
+
+                requestAnimationFrame(() => {
+                    mainContent.style.opacity = '1';
+                });
+
+                setTimeout(() => {
+                    welcomeOverlay.style.display = 'none';
+                }, 700);
+            }, 1350);
+        }
+
+        envelopeTrigger.addEventListener('click', handleOpenCard);
+        openEnvelopeBtn.addEventListener('click', handleOpenCard);
+
+        // Controles de audio
+        floatingAudioBtn.addEventListener('click', () => musicBox.toggle());
+        document.getElementById('playPausePlayerBtn').addEventListener('click', () => musicBox.toggle());
+        document.getElementById('restartSongBtn').addEventListener('click', () => musicBox.restart());
+        document.getElementById('sparkleBeatBtn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnSparkles(rect.left + rect.width / 2, rect.top, 20);
+        });
+
+        /**
+         * 4. EFECTO 3D TILT EN LA POLAROID + CARGA DE FOTO REAL DE ANA
+         */
+        const polaroidWrapper = document.getElementById('polaroidWrapper');
+        const polaroidCard = document.getElementById('polaroidCard');
+
+        function applyTilt(clientX, clientY) {
+            const rect = polaroidWrapper.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            polaroidCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        }
+
+        function resetTilt() {
+            polaroidCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        }
+
+        polaroidWrapper.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+        polaroidWrapper.addEventListener('mouseleave', resetTilt);
+        polaroidWrapper.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        polaroidWrapper.addEventListener('touchend', resetTilt);
+
+        /**
+         * 5. ETIQUETAS INTERACTIVAS DE RECUERDOS
+         */
+        const memoryTags = document.querySelectorAll('.memory-tag');
+        const memoryFeedback = document.getElementById('memoryFeedback');
+
+        memoryTags.forEach((tag) => {
+            tag.addEventListener('click', (e) => {
+                const rect = tag.getBoundingClientRect();
+                spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+                const message = tag.getAttribute('data-msg');
+                if (memoryFeedback && message) {
+                    memoryFeedback.textContent = message;
+                }
+            });
+        });
+
+        /**
+         * 6. TARJETA "RASPA Y GANA" REAL (CANVAS HTML5)
+         */
+        const scratchCanvas = document.getElementById('scratchCanvas');
+        const scratchContainer = document.getElementById('scratchContainer');
+        const revealScratchBtn = document.getElementById('revealScratchBtn');
+        const scratchHint = document.getElementById('scratchHint');
+        let isScratching = false;
+        let isScratchedComplete = false;
+
+        function initScratchCard() {
+            if (!scratchCanvas || !scratchContainer) return;
+            const rect = scratchContainer.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            scratchCanvas.width = rect.width;
+            scratchCanvas.height = rect.height;
+            const sCtx = scratchCanvas.getContext('2d');
+
+            // Capa metálica nacarada con degradado de Azul Frozen, Lila y Rosado Bebé
+            const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+            grad.addColorStop(0, '#bae6fd');
+            grad.addColorStop(0.35, '#f8f6f0');
+            grad.addColorStop(0.68, '#d8b4fe');
+            grad.addColorStop(1, '#fbcfe8');
+
+            sCtx.globalCompositeOperation = 'source-over';
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+            // Textura sutil de brillo perla
+            sCtx.fillStyle = 'rgba(253, 251, 247, 0.55)';
+            for (let x = 12; x < scratchCanvas.width; x += 24) {
+                for (let y = 12; y < scratchCanvas.height; y += 24) {
+                    sCtx.beginPath();
+                    sCtx.arc(x, y, 2.2, 0, Math.PI * 2);
+                    sCtx.fill();
+                }
+            }
+
+            // Texto guía sobre la capa raspable
+            sCtx.fillStyle = '#111116';
+            sCtx.font = 'bold 16px Quicksand, sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText('❄️ Raspa aquí para leer tu mensaje ✨', scratchCanvas.width / 2, scratchCanvas.height / 2);
+        }
+
+        function scratchAt(clientX, clientY) {
+            if (isScratchedComplete) return;
+            const rect = scratchCanvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const sCtx = scratchCanvas.getContext('2d');
+
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(x, y, 24, 0, Math.PI * 2);
+            sCtx.fill();
+
+            checkScratchPercentage();
+        }
+
+        function checkScratchPercentage() {
+            if (isScratchedComplete) return;
+            const sCtx = scratchCanvas.getContext('2d');
+            const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let transparentPixels = 0;
+            const step = 32; // Muestreo rápido para máximo rendimiento
+
+            for (let i = 3; i < imgData.length; i += step) {
+                if (imgData[i] === 0) transparentPixels++;
+            }
+
+            const totalSampled = imgData.length / step;
+            if (transparentPixels / totalSampled > 0.52) {
+                revealAllScratch();
+            }
+        }
+
+        function revealAllScratch() {
+            if (isScratchedComplete) return;
+            isScratchedComplete = true;
+            scratchCanvas.style.transition = 'opacity 0.6s ease';
+            scratchCanvas.style.opacity = '0';
+            scratchHint.textContent = '💖 ¡Mensaje descubierto con éxito!';
+
+            const rect = scratchContainer.getBoundingClientRect();
+            spawnConfetti(45, rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            setTimeout(() => {
+                scratchCanvas.style.display = 'none';
+            }, 600);
+        }
+
+        scratchCanvas.addEventListener('mousedown', (e) => {
+            isScratching = true;
+            scratchAt(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (isScratching) scratchAt(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseup', () => { isScratching = false; });
+
+        scratchCanvas.addEventListener('touchstart', (e) => {
+            isScratching = true;
+            if (e.touches.length > 0) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        scratchCanvas.addEventListener('touchmove', (e) => {
+            if (isScratching && e.touches.length > 0) {
+                scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        scratchCanvas.addEventListener('touchend', () => { isScratching = false; });
+
+        revealScratchBtn.addEventListener('click', revealAllScratch);
+
+        /**
+         * 7. PASTEL INTERACTIVO: SOPLAR LA VELITA Y FUEGOS ARTIFICIALES
+         */
+        const candleFlame = document.getElementById('candleFlame');
+        const cakeTrigger = document.getElementById('cakeTrigger');
+        const blowCandleBtn = document.getElementById('blowCandleBtn');
+        const relightCandleBtn = document.getElementById('relightCandleBtn');
+        const smokeContainer = document.getElementById('smokeContainer');
+        const wishBanner = document.getElementById('wishBanner');
+        let candleLit = true;
+
+        function createSmokeEffect() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const puff = document.createElement('div');
+                    puff.className = 'smoke-puff';
+                    puff.style.left = `${12 + (Math.random() - 0.5) * 10}px`;
+                    smokeContainer.appendChild(puff);
+                    setTimeout(() => puff.remove(), 1800);
+                }, i * 160);
+            }
+        }
+
+        function blowOutCandle() {
+            if (!candleLit) return;
+            candleLit = false;
+
+            candleFlame.classList.add('out');
+            createSmokeEffect();
+            launchFireworksShow();
+
+            wishBanner.classList.remove('hidden');
+            relightCandleBtn.classList.remove('hidden');
+            blowCandleBtn.classList.add('opacity-70');
+            document.getElementById('blowBtnText').textContent = '¡Deseo pedido! ✨';
+        }
+
+        function relightCandle() {
+            candleLit = true;
+            candleFlame.classList.remove('out');
+            wishBanner.classList.add('hidden');
+            relightCandleBtn.classList.add('hidden');
+            blowCandleBtn.classList.remove('opacity-70');
+            document.getElementById('blowBtnText').textContent = 'Pedir un deseo y soplar';
+        }
+
+        cakeTrigger.addEventListener('click', blowOutCandle);
+        blowCandleBtn.addEventListener('click', blowOutCandle);
+        relightCandleBtn.addEventListener('click', relightCandle);
+    </script>
+</body>
+</html>
